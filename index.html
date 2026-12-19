@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PORTFOLIO ｜ IBUKI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="nav">
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          aria-label="メニューを開く"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-menu" id="navMenu">
+          <a href="#top">TOP</a>
+          <a href="#about">ABOUT ME</a>
+          <a href="#gallery">GALLERY</a>
+          <a href="#strength">STRENGTH</a>
+          <a href="#contact">CONTACT</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="in">
+          <div>
+            <p class="big">PORT</p>
+            <p class="big folio">FOLIO</p>
+            <p class="band">HIRATA IBUKI</p>
+          </div>
+          <img
+            class="photo hide-if-missing"
+            src="images/FV_2.jpg"
+            alt="湯けむりが立ちのぼる温泉地で、柵ごしに湯だまりをながめる写真"
+          />
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="deco" aria-hidden="true">
+          <span class="deco-tri deco-tri--outline"></span>
+          <span class="deco-tri deco-tri--fill"></span>
+        </div>
+        <div class="wrap">
+          <h2 class="ttl reveal">ABOUT ME</h2>
+          <div class="about">
+            <div class="about-side reveal">
+              <!-- about-sticky：写真とプロフィールをまとめて追従させる内側の枠。
+                   外側の about-side は右の本文と同じ高さまで広がるので、
+                   この中身だけが「読んでいる間ついてくる→本文の終わりで止まる」動きをします。 -->
+              <div class="about-sticky">
+                <figure class="about-photo">
+                  <img
+                    class="me"
+                    src="images/profile.png"
+                    alt="IBUKIのプロフィール写真"
+                  />
+                </figure>
+
+                <div class="about-profile">
+                  <h3 class="sub-ttl">PROFILE</h3>
+                  <dl class="profile">
+                    <div>
+                      <dt>Name</dt>
+                      <dd>HIRATA IBUKI</dd>
+                    </div>
+                    <div>
+                      <dt>Birthday</dt>
+                      <dd>2000年12月07日</dd>
+                    </div>
+                    <div>
+                      <dt>Based in</dt>
+                      <dd>Aichi</dd>
+                    </div>
+                    <div>
+                      <dt>Hobby</dt>
+                      <dd>Travel</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-body reveal">
+              <div class="intro">
+                <div class="intro-card">
+                  <p class="intro-lead">プログラミング (フロントエンド)</p>
+                  <p>
+                    HTML/CSS、JavaScriptを使ったWeb制作ができ、自分でデザインしたページを実際に動くWebサイトにできます。コーディングでは再現性だけでなく、レスポンシブ対応や操作感にもこだわっています。
+                    また、WordPressやStudioなどのツールを使った制作もできます。
+                    ECサイトの制作では、購入までの流れの中でユーザーが迷わず目的のページへたどり着けるよう、レイアウトやボタンデザインの統一を工夫しました。
+                    この経験から「使いやすさ」の大切さを実感し、今後もユーザー目線のWebサイトづくりに取り組んでいきたいと考えています。
+                  </p>
+                </div>
+
+                <div class="intro-card">
+                  <p class="intro-lead">プログラミング (バックエンド)</p>
+                  <p>
+                    バックエンドでは、主にRuby on
+                    Railsを使ったWebアプリケーションの制作に取り組んでいます。ユーザーが入力した情報をデータベースに保存し、必要なときに取り出して表示する仕組みを作れるようになり、静的なWebサイトにはない機能を実装できるようになりました。ユーザー登録・ログイン、投稿の作成・編集・削除などを実装し、データの受け渡しが画面にどう反映されるかを理解しながら開発を進めました。
+                    バックエンドを学んだことで、フロントエンドとのつながりを意識しながらサイト全体を設計できるようになり、今後はデザイン・フロントエンド・バックエンドの知識を組み合わせ、見た目と機能の両面から使いやすいWebサイトを作っていきたいと考えています。
+                  </p>
+                </div>
+
+                <div class="intro-card">
+                  <p class="intro-lead">デザイン</p>
+                  <p>
+                    近接・整列・反復・コントラストといったデザインの4原則を学び、なぜそのレイアウトが見やすいのかを理論として説明できるようになりました。
+                    Figmaなどのツールを使い、広告バナー、LP、スマートフォン向けページを制作しました。誰に向けた
+                    ものかを考え、ターゲット層に合わせた配色や文字の大きさ、情報の並べ方を工夫しました。特にスマートフォン向けページでは、小さな画面でも
+                    情報がすぐ伝わるよう優先順位を整理し、メンターの助言を受けて改善を重ね、
+                    より見やすく使いやすいデザインに仕上げました。
+                  </p>
+                </div>
+
+                <div class="intro-card">
+                  <p class="intro-lead">生成AI活用</p>
+                  <p>
+                    生成AIプロンプトエンジニアリングの資格を取得し、AIを上手に使いこなすことを意識しながら制作に取り組んでいます。資格の学習では、意図どおりの回答を引き出す指示の出し方や、出力内容を正しく見極めることの大切さを学びました。
+                    制作ではVS CodeとClaude
+                    Codeを連携させてコードを生成し、たたき台として開発を進めています。ただし出力されたコードをそのまま使わず、理解できない部分はAIに質問し、「なぜこう書くのか」を確かめながら理解を深めています。AIを答えを出す道具としてだけでなく学習のサポーターとしても活用し、制作のスピードと技術力を同時に高めています。
+                    今後もAIの進化に合わせて新しい使い方を取り入れ、効率よく質の高い制作に取り組んでいきたいと考えています。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <div class="wrap">
+          <h2 class="ttl reveal">GALLERY</h2>
+          <p class="lead reveal">
+            気になるタイルを押すと画像が大きく開き、制作期間・担当範囲・制作意図も一緒に読めます。
+          </p>
+          <div class="filters" id="filters"></div>
+          <div class="grid" id="workList"></div>
+        </div>
+      </section>
+
+      <section id="strength">
+        <div class="wrap">
+          <h2 class="ttl reveal">STRENGTH</h2>
+
+          <div class="str reveal">
+            <span class="str-no" aria-hidden="true">01</span>
+            <div class="str-body">
+              <h3>自走力</h3>
+              <p>
+                目標を自ら設定し、継続して学習できる点が強みです。プログラミングと生成AIの技術を習得するため、自主的にスクールへ入会し、本業と両立しながら平日の業務後と休日を学習に充てています。
+                現在はバックエンドの対応領域を広げるため、Javaを学習中です。ECサイトの制作を通じ、購入処理や会員情報を扱う画面の背後の仕組みが、サービスの利便性と信頼性を大きく左右すると実感したからです。
+              </p>
+            </div>
+          </div>
+
+          <div class="str reveal">
+            <span class="str-no" aria-hidden="true">02</span>
+            <div class="str-body">
+              <h3>改善力</h3>
+              <p>
+                制作物を客観的に見直し、フィードバックを受けて改善できる点が強みです。メンターへ積極的に助言を求め、指摘箇所の修正だけで終わらせず、改善が必要な理由まで考えるようにしています。
+                得た知見は次の制作に生かし、同じ指摘を繰り返さないよう意識しています。自分の感覚だけで良否を決めず、利用者の立場から検証を重ねて品質を高めてきました。制作途中で方針を変える場合でも、改善が見込めれば作り直す判断ができる点も強みです。
+              </p>
+            </div>
+          </div>
+
+          <div class="str reveal">
+            <span class="str-no" aria-hidden="true">03</span>
+            <div class="str-body">
+              <h3>先見性</h3>
+              <p>
+                変化の兆しを捉え、先に動ける点が強みです。生成AIの活用が今後の制作に不可欠になると考え、早い段階でプロンプトエンジニアリングの資格を取得しました。現在は生成されたコードをそのまま使わず、構造を理解した上で採用し、制作速度と技術力を同時に高めています。今後登場する技術も早期に試し、実務で使える状態を保ち続けます。
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="wrap">
+          <h2 class="ttl reveal">CONTACT</h2>
+
+          <p class="notice reveal">
+            これは体験用のデモフォームです。送信しても実際にはどこにも届かず、内容は編集長デスク（desk.html）の「お問い合わせ一覧」でのみ確認できます。
+          </p>
+
+          <form class="box reveal" id="contactForm">
+            <label for="name">お名前</label>
+            <input id="name" name="name" required maxlength="50" />
+
+            <label for="mail">メールアドレス</label>
+            <input
+              id="mail"
+              name="mail"
+              type="email"
+              required
+              maxlength="100"
+            />
+
+            <label for="body">お問い合わせ内容</label>
+            <textarea
+              id="body"
+              name="body"
+              rows="6"
+              required
+              maxlength="1000"
+            ></textarea>
+
+            <p><button class="btn main" type="submit">確認画面へ</button></p>
+          </form>
+
+          <div class="box" id="contactConfirm" hidden>
+            <p><strong>この内容でよろしいですか？</strong></p>
+            <dl class="detail">
+              <dt>お名前</dt>
+              <dd id="confirmName"></dd>
+              <dt>メール</dt>
+              <dd id="confirmMail"></dd>
+              <dt>内容</dt>
+              <dd class="pre" id="confirmBody"></dd>
+            </dl>
+            <p class="btn-row">
+              <button class="btn" type="button" id="backButton">
+                修正する
+              </button>
+              <button class="btn main" type="button" id="sendButton">
+                この内容で送る
+              </button>
+            </p>
+          </div>
+
+          <div class="box" id="contactDone" hidden>
+            <p><strong>受け付けました（デモ）</strong></p>
+            <p>受付番号：<strong class="ticket" id="ticketNo"></strong></p>
+            <p>
+              実際にはどこにも送信されていません。内容は編集長デスク（desk.html）の「お問い合わせ一覧」で確認できます。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <nav class="footer-nav">
+        <a href="#top">TOP</a>
+        <a href="#about">ABOUT ME</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#strength">STRENGTH</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+      <p>© IBUKI PORTFOLIO</p>
+    </footer>
+
+    <template id="cardTemplate">
+      <button class="card" type="button">
+        <span class="thumb">
+          <span class="ph">画像準備中</span>
+          <img alt="" loading="lazy" />
+          <span class="count"></span>
+          <span class="zoom">＋ 拡大してみる</span>
+        </span>
+        <span class="body">
+          <span class="cat"></span>
+          <span class="name"></span>
+          <span class="tags"></span>
+        </span>
+      </button>
+    </template>
+
+    <dialog id="workDialog" aria-label="作品の拡大表示">
+      <div class="shot">
+        <div class="view">
+          <span class="badge" id="imageCount"></span>
+          <span class="badge scrollhint" id="scrollHint" hidden
+            >縦長：中でスクロールできます</span
+          >
+          <button class="x" type="button" data-close aria-label="閉じる">
+            ×
+          </button>
+          <div class="stage" id="stage"></div>
+          <button
+            class="arw prev"
+            type="button"
+            data-step="-1"
+            aria-label="前の画像"
+          >
+            ‹
+          </button>
+          <button
+            class="arw next"
+            type="button"
+            data-step="1"
+            aria-label="次の画像"
+          >
+            ›
+          </button>
+        </div>
+        <div class="strip" id="strip"></div>
+      </div>
+      <div class="in">
+        <p class="cat" id="dialogCat"></p>
+        <h3 id="dialogTitle"></h3>
+        <dl class="detail">
+          <dt>制作期間</dt>
+          <dd id="dialogPeriod"></dd>
+          <dt>担当範囲</dt>
+          <dd id="dialogRole"></dd>
+          <dt>使用技術・道具</dt>
+          <dd id="dialogTools"></dd>
+          <dt>制作意図</dt>
+          <dd id="dialogIntent"></dd>
+          <dt>工夫した点</dt>
+          <dd id="dialogPoints"></dd>
+          <dt>リンク</dt>
+          <dd id="dialogLink"></dd>
+        </dl>
+        <p class="close-row">
+          <button class="btn main" type="button" data-close>閉じる</button>
+        </p>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>

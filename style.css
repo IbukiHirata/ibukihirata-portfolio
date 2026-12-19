@@ -1,0 +1,1388 @@
+/* ============================================================================
+   style.css … このサイトの「見た目」をまとめたファイル
+   index.html に出てくる順番で並べています。
+
+   【目次】
+     1. 色の設定と全体の土台
+     2. ヘッダー（上に貼りつくメニュー）
+     3. 見出しと共通の部品
+     4. TOP（ヒーロー）
+     5. ABOUT ME
+     6. GALLERY（作品タイルと絞り込み）
+     7. STRENGTH / SKILL / CAREER
+     8. CONTACT（受付デモのフォーム）
+     9. 拡大表示（タイルを押すと開く窓）
+    10. スクロールで動きを出す（リビール演出）
+    11. スマホでの行間
+    12. フッター
+   ========================================================================= */
+
+/* ============================================================================
+   1. 色の設定と全体の土台
+   色は下の --blue などの名前で全体から呼び出します。
+   サイトの色を変えたいときは、この8行を書き換えるだけで全部に反映されます。
+   ========================================================================= */
+:root {
+  --blue: #6396d3; /* ヘッダー・フッターの青 */
+  --sky: #a5c0e0; /* ヒーローとGALLERYの背景の水色 */
+  --deep: #0659c1; /* 文字に使う濃い青 */
+  --cyan: #23bcef; /* グラデーションの明るい青 */
+  --orange: #ff8919; /* ボタンのオレンジ */
+  --ink: #222; /* 本文の文字色 */
+  --sub: #666; /* 補助的な文字色 */
+  --line: #333; /* 罫線 */
+  --todo: #d0312d; /* 「要記入」の赤 */
+  --navy-rgb:
+    6, 40, 90; /* 影・暗幕・バッジの下地に使う紺色（rgba(var(--navy-rgb), 透明度)で使う） */
+}
+
+* {
+  box-sizing: border-box; /* 幅の計算に余白と枠線を含める（崩れにくくなる） */
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth; /* メニューを押したとき、すーっと移動する */
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family:
+    "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden; /* スマホで横スクロールが出ないように */
+  overflow-wrap: anywhere; /* 長いURLなどがはみ出さないように折り返す */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* 表示できなかった写真を隠すための指定（script.js が hidden を付けます）。
+   上の display: block より強く効かせるため、img を付けて書いています。 */
+img[hidden] {
+  display: none;
+}
+
+/* 本人に確認が取れていない項目（赤字） */
+.todo {
+  color: var(--todo);
+  font-weight: 500;
+}
+
+/* ============================================================================
+   2. ヘッダー（上に貼りつくメニュー）
+   ========================================================================= */
+header {
+  position: sticky; /* スクロールしても画面の上に残る */
+  top: 0;
+  z-index: 10; /* ほかの要素より前に出す */
+  background: var(--blue);
+  transition: box-shadow 0.25s;
+}
+
+/* 少しでもスクロールしたら影を付け、ページが動いていることを分かりやすくする
+   （.scrolled は script.js が付け外しします）。 */
+header.scrolled {
+  box-shadow: 0 4px 14px rgba(var(--navy-rgb), 0.25);
+}
+
+.nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end; /* メニューを右寄せ */
+}
+
+/* TOP／ABOUT MEなどの項目を横に並べ、項目どうしの間隔を空けます。 */
+.nav-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  /* 下線は最初から透明で用意しておきます。
+     .on が付いたときに色だけ変えれば、文字の位置がズレずにふわっと出せます。 */
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s;
+}
+
+/* いま見ている場所のメニュー（on は script.js が付けます） */
+.nav a.on {
+  border-bottom-color: #fff;
+}
+
+/* ハンバーガーボタン本体。PCでは出さず、スマホ幅でだけ表示します。 */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .nav-toggle {
+    display: flex;
+  }
+  /* position: fixed にして、ページの流れから外しておきます。
+     こうするとメニューを開いてもFVなど下の内容が押し下げられません。
+     top はヘッダーの高さ（10px + ボタン32px + 10px = 52px）ぶん下げて、
+     ヘッダーのすぐ下から画面の下端まで青みがかった半透明の幕にします。 */
+  .nav-menu {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    justify-content: flex-start; /* 項目を上のほうに集める */
+    align-items: flex-start; /* 項目を左に寄せる */
+    gap: 30px;
+    padding: 16px 24px 48px;
+    background: rgba(9, 54, 110, 0.92);
+    /* display: none だと項目がふわっと出てくる動きを付けられないので、
+       opacity と visibility で表示・非表示を切り替えます。 */
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.25s,
+      visibility 0s linear 0.25s;
+  }
+  .nav-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s;
+  }
+
+  /* 項目（TOP／ABOUT MEなど）を、HTMLに書いた順＝左から順番に1つずつ出します。
+     ふだんは少し左にずらして透明にしておき、開いたときだけ元の位置・濃さへ戻します。 */
+  .nav-menu a {
+    opacity: 0;
+    transform: translateX(-16px);
+    transition:
+      opacity 0.3s ease-out,
+      transform 0.3s ease-out;
+  }
+  .nav-menu.open a {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .nav-menu a:nth-child(1) {
+    transition-delay: 0.05s;
+  }
+  .nav-menu a:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+  .nav-menu a:nth-child(3) {
+    transition-delay: 0.15s;
+  }
+  .nav-menu a:nth-child(4) {
+    transition-delay: 0.2s;
+  }
+  .nav-menu a:nth-child(5) {
+    transition-delay: 0.25s;
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .nav-menu a {
+    transition: none;
+  }
+}
+
+/* ============================================================================
+   3. 見出しと共通の部品
+   ========================================================================= */
+section {
+  scroll-margin-top: 48px; /* メニューで移動したとき、見出しがヘッダーに隠れないように */
+}
+
+.wrap {
+  max-width: 900px; /* 文章が長くなりすぎない幅 */
+  margin: 0 auto;
+}
+
+/* 英字の大きな見出し（ABOUT ME など） */
+.ttl {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  margin: 0 0 72px;
+}
+
+/* 小見出し（PROFILE / SKILL / CAREER） */
+.sub-ttl {
+  font-size: 1.55rem;
+  font-weight: 400;
+  margin: 0 0 16px;
+}
+
+.lead {
+  text-align: center;
+  margin: -32px 0 24px;
+  font-size: 0.88rem;
+}
+
+/* ボタン（白地が基本、main はオレンジ） */
+/* 丸いボタン（.btn／絞り込みボタン）に共通の見た目と、
+   マウスを乗せたときに少し浮かせる動きです。押せるものだと分かりやすくします。 */
+.btn,
+.filters button {
+  font: inherit; /* ボタン既定の小さい文字をやめ、本文と同じ書体にする */
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.btn:hover,
+.filters button:hover {
+  transform: translateY(-2px);
+}
+
+.btn {
+  border: 1px solid var(--blue);
+  background: #fff;
+  color: var(--blue);
+  padding: 8px 26px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.btn:hover {
+  box-shadow: 0 6px 14px rgba(var(--navy-rgb), 0.2);
+}
+
+.btn:active {
+  transform: translateY(0); /* 押した瞬間は元の位置に戻し、押した感じを出す */
+}
+
+.btn.main {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 項目名と内容を2列で並べる表（拡大表示の詳細・お問い合わせの確認画面） */
+dl.detail {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 8px 12px;
+  margin: 0;
+}
+
+dl.detail dt {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+dl.detail dd {
+  margin: 0;
+}
+
+/* 画像が読み込めなかったときに出る枠の見た目。
+   置き方（重ねる／そのまま置く）は使う場所ごとに下で指定します。 */
+.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5a718f;
+  font-size: 0.8rem;
+  text-align: center;
+  background: #e7eefa; /* 縞模様はやめて、落ち着いた無地の下地にしています */
+}
+
+/* 入力された改行をそのまま見せる（お問い合わせ内容の確認） */
+.pre {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 520px) {
+  dl.detail {
+    grid-template-columns: 1fr; /* 幅が狭いときは縦に積む */
+    gap: 2px;
+  }
+  dl.detail dd {
+    margin-bottom: 8px;
+  }
+}
+
+/* ============================================================================
+   4. TOP（ヒーロー）
+   PORT／FOLIO の大きな文字と名前の帯、右に写真。
+   ========================================================================= */
+.hero {
+  background: linear-gradient(var(--sky), #fff);
+}
+
+/* 文字と写真を「左右に並べる」のではなく「同じ場所に重ねる」レイアウトです。
+   grid-area: 1 / 1 は「1行目・1列目のマスに置く」という意味で、
+   文字も写真も同じマスに入るので上下に積み重なります。 */
+.hero .in {
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.hero .in > * {
+  grid-area: 1 / 1; /* 文字と写真を同じマスに置いて重ねる */
+}
+
+/* 文字のかたまりを写真より手前に出す。
+   z-index は position とセットでないと効かないので relative を付けています。 */
+.hero .in > div {
+  position: relative;
+  z-index: 1;
+  animation: fade-up 0.9s ease-out both; /* ページを開いたときに、ふわっと下から出す */
+}
+
+/* ページを開いたときの「ふわっと下から出る」動き。
+   opacity と translateY を同時に戻すだけのシンプルな動きです。 */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero .photo {
+  animation: fade-up 1s ease-out 0.15s both; /* 文字より少し遅れて出す */
+}
+
+/* PORT / FOLIO の大きな文字。clamp(最小, 画面幅に応じた値, 最大) で自動的に伸び縮みします */
+.big {
+  margin: 0;
+  padding-left: 0.4em;
+  font-size: clamp(3rem, 13vw, 10rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap; /* PORT／FOLIO が途中で改行されないようにする */
+  background: linear-gradient(90deg, var(--deep), var(--cyan));
+  -webkit-background-clip: text; /* 背景のグラデーションを文字の形に切り抜く */
+  background-clip: text;
+  color: transparent; /* 文字そのものは透明にして、下の背景を見せる */
+}
+
+/* FOLIO だけは白抜き＋下線 */
+.big.folio {
+  color: #fff;
+  padding-left: 0.8em;
+  display: inline-block;
+  border-bottom: 4px solid #fff;
+}
+
+.band {
+  display: block;
+  width: fit-content;
+
+  margin: 0.2em 0 0;
+  z-index: 1; /* FOLIO より手前に描く */
+  font-size: clamp(1.6rem, 6vw, 4rem);
+  font-weight: 700;
+  background: #fff;
+  letter-spacing: 0.06em;
+  padding: 2px 24px 2px 0.8em;
+  white-space: nowrap; /* HIRATA IBUKI が途中で改行されないようにする */
+  /* PORT と同じグラデーション文字。
+     color にグラデーションは指定できないので、背景をグラデーションにして
+     background-clip: text で文字の形に切り抜き、文字そのものは透明にします。 */
+  background: linear-gradient(90deg, var(--deep), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 横幅は指定していません（auto）。高さ507pxに対して、写真そのものの縦横比から
+   幅が自動で決まります（FV_2.jpg は 4032 × 3024 なので 約676px）。
+   max-width: 100% は、画面がそれより狭いときだけはみ出さないようにする保険です。 */
+.hero .photo {
+  width: auto;
+  max-width: 100%;
+  height: 507px; /* FVの高さ */
+  justify-self: end; /* マスの中で右端に寄せる */
+  object-fit: cover; /* 枠いっぱいに広げ、はみ出た分を切り落とす（元の画像は無加工） */
+  /* FV_2.jpg は横長（4032 × 3024）なので、ここでは上下が少し切れます。
+     切り出す位置を変えたい → top center / bottom center など */
+  object-position: center center;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  /* 文字を画面幅いっぱいに大きくすると写真と重なって読みにくくなるため、
+     スマホでは「重ねる」のをやめて、文字の下に写真を並べます。 */
+  .hero .in {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  /* スマホでは写真を出さず、文字だけにします */
+  .hero .photo {
+    display: none;
+  }
+
+  /* 文字（PORT/FOLIO・HIRATA IBUKI）が画面幅いっぱいに大きく見えるよう、
+     vw（画面幅に対する割合）の値を広い画面のときより大きくしています。 */
+  .big {
+    font-size: clamp(3rem, 22vw, 10rem);
+  }
+  .band {
+    font-size: clamp(1.6rem, 10vw, 4rem);
+    margin-left: auto; /* HIRATA IBUKIだけ右に寄せる */
+  }
+}
+
+/* ============================================================================
+   5. ABOUT ME
+   ========================================================================= */
+/* セクションの上下に余白を取って、ヒーローやGALLERYと窮屈にならないようにします。
+   左右の 20px は、スマホで文字が画面の端に貼りつかないための余白です。 */
+#about {
+  position: relative; /* 下の飾りの三角形を、このセクションを基準に置くため */
+  padding: 50px 50px 104px;
+  margin-top: 480px;
+}
+
+/* FVとABOUT MEのあいだ（上の余白400pxの中）に添える、三角形の飾り。
+   見た目だけなので、クリックの邪魔にならないよう pointer-events: none にし、
+   読み上げソフトには読ませません（HTML側に aria-hidden="true"）。 */
+.deco {
+  position: absolute;
+  top: -260px;
+  left: 0;
+  right: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 50px;
+  pointer-events: none;
+}
+
+/* 三角形はSVGを使わず、CSSのclip-path（形を切り抜く機能）で作っています。
+   polygon() に「左上・右・下」の3つの点を書くだけで三角形になります。
+   点の数字は 0%〜100% で、自分の幅・高さに対する位置です。 */
+.deco-tri {
+  position: absolute;
+  clip-path: polygon(0% 0%, 100% 45%, 25% 100%);
+}
+
+.deco-tri--outline {
+  left: 70%;
+  top: 0;
+  width: 450px;
+  height: 450px;
+  background: var(--cyan);
+  animation: float-tri 6s ease-in-out infinite; /* ゆっくり上下に漂わせて、静止画っぽさをなくす */
+}
+
+/* 三角形がゆっくり上下するだけの動き。回転している .deco-tri--fill にも
+   同じ上下動を使い回せるよう、回転はここでは指定していません。 */
+@keyframes float-tri {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -18px;
+  }
+}
+
+/* 輪郭だけに見せたいので、ひとまわり小さい白い三角形を上から重ねて、
+   まわりの細い部分だけ色が見えるようにしています（ふちどりの仕組み）。 */
+.deco-tri--outline::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: #fff;
+  clip-path: polygon(0% 0%, 100% 45%, 25% 100%);
+}
+
+.deco-tri--fill {
+  left: -10%;
+  top: -100px;
+  width: 450px;
+  height: 450px;
+  background: linear-gradient(135deg, var(--cyan), var(--deep));
+  transform: rotate(140deg);
+  animation: float-tri 7s ease-in-out infinite 0.5s; /* 2つの三角形が揃いすぎないよう、少し開始をずらす */
+}
+
+@media (max-width: 700px) {
+  /* スマホでもPCと同じ2つの三角形を出しますが、画面幅に収まるよう
+     サイズと位置だけ小さめに調整しています。 */
+  .deco-tri--outline {
+    left: 40%;
+    top: 170px; /* fillとの間隔が詰まりすぎないよう、少し下げています */
+    width: 260px;
+    height: 260px;
+  }
+  .deco-tri--fill {
+    left: 2%;
+    top: -140px; /* FVとの間が詰まりすぎないよう、少し下げています */
+    width: 260px;
+    height: 260px;
+  }
+}
+
+/* ABOUT ME だけ、ほかのセクション（900px）より横幅を広く取ります。
+   左の写真300px＋すき間200pxを引いても、右の本文に700px残るようにするためです。 */
+#about .wrap {
+  max-width: 900px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) 1fr; /* 左：写真＋プロフィール ／ 右：本文 */
+  /* 写真と本文のすき間。広い画面では200px、画面が狭くなるほど小さくなります。
+     200px のまま固定すると、タブレット幅で本文の列がつぶれてしまうためです。 */
+  gap: clamp(40px, 14vw, 100px);
+  /* align-items を指定しない（初期値 stretch）ことで、左の列（about-side）の
+     高さが右の本文（about-body）の高さにぴったり揃います。 */
+}
+
+/* about-side そのものは「本文と同じ高さの、見えない枠」です。
+   実際に見える写真とプロフィールは、この中の about-sticky（下で指定）に入っています。 */
+
+/* 写真とプロフィールをまとめて、読み進めても画面に残るように貼りつけます（sticky）。
+   top は「ヘッダー（約44px）の下に収まる位置」です。
+   外側の about-side が本文と同じ高さまで広がっているので、
+   本文を読み終える付近でちょうど追従が止まります。 */
+.about-sticky {
+  position: sticky;
+  top: 68px;
+}
+
+.about-photo {
+  margin: 0; /* figure の初期余白を消す */
+  position: relative; /* 下の ::before の位置の基準になる */
+  isolation: isolate; /* ::before の重ね順をこの中だけで完結させる */
+}
+
+/* 写真のうしろに、右下へずらした枠を重ねて奥行きを出します。 */
+.about-photo::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px; /* 上/右/下/左の位置。マイナスは外側へ */
+  border: 2px solid var(--cyan);
+  border-radius: 4px;
+  z-index: -1; /* 写真の後ろへ */
+}
+
+.about .me {
+  width: 100%;
+  aspect-ratio: 483 / 588; /* profile.png の実寸比 */
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+@media (max-width: 700px) {
+  #about {
+    padding: 56px 40px 72px;
+  }
+  .about {
+    grid-template-columns: 1fr; /* 狭いときは縦に積む */
+    gap: 100px;
+  }
+  /* 縦に積むと貼りつける余地がないので sticky をやめます。 */
+  .about-sticky {
+    position: static;
+  }
+  .about-photo {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .about-photo::before {
+    inset: 12px -12px -12px 12px; /* 画面からはみ出さないよう控えめに */
+  }
+  /* プロフィール表も中央に寄せ、幅が広がりすぎないようにします。 */
+  .about-profile {
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* 写真の下に置くプロフィールのかたまり。
+   40px ではなく 44px にしているのは、写真のうしろの枠が18px下にはみ出しているぶんです。 */
+.about-profile {
+  margin-top: 44px;
+}
+
+/* PROFILE の表：小さなラベルの下に値、という2段組み。
+   左の列は300pxと狭いので、ラベルと値を横に並べず縦に積んでいます。 */
+.profile {
+  width: 100%;
+  margin: 0;
+}
+
+.profile div {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0 8px;
+}
+
+.profile dt {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--sub);
+}
+
+.profile dd {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* 自己紹介の本文。
+   max-width は「1行が長くなりすぎない幅」です。日本語は1行40字前後が読みやすいので、
+   em（文字の大きさ基準）で指定しています。 */
+.intro {
+  margin-top: 0; /* 左の写真と上をそろえる */
+  max-width: 46em; /* 1行が長くなりすぎない上限。広い画面でもここで止まります */
+}
+
+.intro p {
+  margin: 0 0 1.7em; /* 段落のあいだの余白 */
+  font-size: 0.88rem;
+  line-height: 1.6; /* 行間。文章が長いので少しゆったりに */
+}
+
+.intro p:last-child {
+  margin-bottom: 0;
+}
+
+/* 本文の1項目ぶん（見出し＋説明文）をカード状にして、話の切り替わりを
+   見た目でも分かりやすくします。STRENGTHのカードと同じ色味です。 */
+.intro-card {
+  background: #f5f8fc;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.intro-card:last-child {
+  margin-bottom: 0;
+}
+
+/* 本文の中の小見出し（プログラミング／デザイン など）。
+   少し大きく・濃い青にして、左に水色の線を添え、話の切り替わりが分かるようにします。 */
+.intro-lead {
+  margin-top: 0;
+  margin-bottom: 1em; /* 見出しと本文の間はつめる */
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--deep);
+  padding-left: 20px;
+  border-left: 3px solid var(--cyan);
+}
+
+/* ============================================================================
+   6. GALLERY（作品タイルと絞り込み）
+   ========================================================================= */
+/* 前後の白いセクションとなじむように、GALLERYの上下へ
+   「白→水色」「水色→白」のグラデーションの帯を敷いています。
+   帯の高さ（--fade）ぶん上下に余白を取るので、見出しやタイルが
+   グラデーションの途中に入りこむことはありません。
+   色は var(--sky) を白で薄めて作っているので、:root の水色を変えれば一緒に変わります。
+   （1つめの単色の background は、グラデーションが使えないブラウザ向けの保険です） */
+.gallery {
+  --fade: 400px; /* グラデーションの帯＝上下の余白の高さ */
+  /* メニューの「GALLERY」を押したとき、帯の途中までスクロールするための調整。
+     帯（--fade）が広いぶん、普通に上端で止まると見出しまでの空白が広くなりすぎるので、
+     見出しの手前・ヘッダーのすぐ下あたりで止まるように負の値にしています。
+     帯の高さ（--fade）が変わっても、見出しの手前で止まる位置は変わりません。 */
+  scroll-margin-top: calc(56px - var(--fade));
+  background: var(--sky);
+  background:
+    linear-gradient(
+        #fff 0%,
+        color-mix(in srgb, var(--sky) 10%, #fff) 25%,
+        color-mix(in srgb, var(--sky) 50%, #fff) 50%,
+        color-mix(in srgb, var(--sky) 85%, #fff) 75%,
+        var(--sky) 100%
+      )
+      top center / 100% var(--fade) no-repeat,
+    linear-gradient(
+        var(--sky) 0%,
+        color-mix(in srgb, var(--sky) 85%, #fff) 25%,
+        color-mix(in srgb, var(--sky) 50%, #fff) 50%,
+        color-mix(in srgb, var(--sky) 10%, #fff) 75%,
+        #fff 100%
+      )
+      bottom center / 100% var(--fade) no-repeat,
+    var(--sky);
+  color: #fff;
+  padding: var(--fade) 40px;
+}
+
+/* スマホでは帯が長いと間延びするので、少し短くします */
+@media (max-width: 640px) {
+  .gallery {
+    --fade: 96px;
+  }
+}
+
+.gallery .ttl {
+  color: #fff;
+  font-weight: 400;
+  margin-bottom: 44px;
+}
+
+/* カテゴリの絞り込みボタン */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 28px;
+}
+
+.filters button {
+  font-size: 0.85rem;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 4px 18px;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+/* 選ばれているカテゴリ */
+.filters button.on {
+  background: #fff;
+  color: var(--deep);
+  font-weight: 500;
+}
+
+/* タイルの並び：画面幅に合わせて自動で3列→2列→1列に折り返す。
+   幅はほかのセクションと同じ .wrap の900pxに合わせ、gapだけで余白を調整します
+   （.grid 自体に max-width を付けないことで、.wrap いっぱいに広がり中央に来ます）。 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 45px;
+}
+
+/* --- 作品タイル1枚（.card） ---------------------------------------------
+   HTMLでは <button class="card">。押すと拡大表示が開きます。
+   中身は .thumb（画像枠）＋ .body（文字）の2段です。 */
+.card {
+  display: flex;
+  flex-direction: column; /* 画像の下に文字 */
+  text-align: left; /* ボタンは中央寄せになるので左に戻す */
+  font: inherit;
+  color: var(--ink);
+  background: #fff; /* 青い背景から浮かせる */
+  border: none;
+  border-radius: 12px;
+  padding: 0; /* 画像を端まで出すため余白なし */
+  overflow: hidden; /* 丸めた角から画像がはみ出さないように */
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(var(--navy-rgb), 0.14);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+/* マウスを乗せたとき／キーボードのTabで選んだとき：少し浮かせる */
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(var(--navy-rgb), 0.26);
+}
+
+/* キーボード操作のときだけ出る選択枠（どこを選んでいるか分かるように） */
+.card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* 画像枠：全タイル共通の 16:10。写真はこの枠に収めるので、タイルの高さは必ずそろいます */
+.card .thumb {
+  position: relative; /* この枠を基準に、下の部品を重ねて置く */
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: #eef3fa; /* 読み込み前に見える下地 */
+  overflow: hidden;
+}
+
+/* .card .thumb の中身（画像・「画像準備中」の枠・案内）は、どれも
+   枠いっぱいに重ねて置くので、position: absolute; inset: 0; を共通にしています。 */
+.card .thumb img,
+.card .thumb .ph,
+.card .zoom {
+  position: absolute;
+  inset: 0;
+}
+
+.card .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* 比率を崩さず写真全体を枠に収める */
+  transition: transform 0.4s;
+}
+
+/* 縦に長い画像（LPのページ全体など）は収めると小さすぎるので、上から切り取って見せる。
+   long は script.js の adjustShape() が、縦が横の1.6倍を超えたときに付けます。 */
+.card .thumb.long img {
+  object-fit: cover;
+  object-position: top;
+}
+
+/* タイルに乗せると画像だけ少し拡大（枠は動かない） */
+.card:hover .thumb img {
+  transform: scale(1.05);
+}
+
+/* 画像が2枚以上ある作品に出る「○枚」バッジ */
+.card .count {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(var(--navy-rgb), 0.72);
+  color: #fff;
+  font-size: 0.7rem;
+  line-height: 1.8;
+  border-radius: 99px; /* 大きい値にして左右をカプセル型に */
+  padding: 0 10px;
+}
+
+/* 画像の上にかぶさる案内。ふだんは透明で、乗せたときだけ出します */
+.card .zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 89, 193, 0.42);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.card:hover .zoom,
+.card:focus-visible .zoom {
+  opacity: 1;
+}
+
+/* 写真の下の白い部分 */
+.card .body {
+  display: block;
+  padding: 13px 16px 16px;
+}
+
+.card .cat {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--deep);
+  border: 1px solid var(--sky);
+  border-radius: 99px;
+  padding: 0 10px;
+  line-height: 1.9;
+}
+
+.card .name {
+  display: block;
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  min-height: 3em; /* 2行ぶんの高さを先に確保し、題名が1行でも高さをそろえる */
+}
+
+.card .tags {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--sub);
+}
+
+.card .tags span {
+  margin-right: 8px;
+}
+
+.card .tags span::before {
+  content: "#"; /* タグの前に # を自動で付ける */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card .thumb img {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================================
+   7. STRENGTH / SKILL / CAREER
+   ========================================================================= */
+/* 左右の 20px は、スマホで文字が画面の端に貼りつかないための余白です。
+   下の 72px は、次の CONTACT と窮屈にならないための余白です。 */
+#strength {
+  padding: 0 40px 72px;
+}
+
+/* 強み1つぶん：カード状の背景に、丸い番号バッジを添えます */
+.str {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: #f5f8fc;
+  border-radius: 12px;
+  padding: 26px 28px;
+  margin: 0 0 30px;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+/* マウスを乗せたとき：GALLERYのタイルと同じように少し浮かせる */
+.str:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(var(--navy-rgb), 0.14);
+}
+
+/* 番号バッジ。ボタンと同じオレンジにして、サイト全体でこの色を
+   「大事なところ」の目印として使う一貫性を持たせています。 */
+/* min-width: 0 がないと、横並び(flex)の中で文章が縮められず、
+   スマホ幅で右にはみ出してしまいます。 */
+.str-body {
+  min-width: 0;
+}
+
+.str-no {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.str h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 42px; /* 丸番号（42px）と高さをそろえて、縦の中心が合うようにする */
+  margin: 0 0 10px;
+}
+
+.str p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: #333;
+}
+
+/* 段落が2つ以上あるときだけ、間に少しすき間を空けます
+   （p + p は「すぐ上に p があるときの p」という意味なので、1つ目には付きません） */
+.str p + p {
+  margin-top: 14px;
+}
+
+/* スマホでは丸番号の下に説明文の空きができるので、丸番号＋すき間の分
+   （42px + 20px）だけ説明文を左へ広げて、左の余白も文字で埋めます */
+@media (max-width: 640px) {
+  .str p {
+    margin-left: -62px;
+    width: calc(100% + 62px);
+  }
+}
+
+/* ============================================================================
+   8. CONTACT（受付デモのフォーム）
+   ========================================================================= */
+/* 上下の余白を広めに取り、セクション全体の縦幅を増やしています。 */
+#contact {
+  padding: 100px 50px 120px;
+}
+
+/* PCサイズではさらに上下の余白を広げ、セクションの縦幅を大きくします。 */
+@media (min-width: 701px) {
+  #contact {
+    padding: 160px 50px 180px;
+  }
+}
+
+.notice {
+  background: #fff4e5;
+  border: 1px solid #f0c98a;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 0 0 32px;
+  font-weight: 500;
+  font-size: 0.88rem;
+}
+
+/* 入力・確認・完了をくるむ灰色の箱 */
+.box {
+  background: #f7f7f7;
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin-bottom: 100px;
+}
+
+form label {
+  display: block;
+  font-weight: 500;
+  margin: 28px 0 6px; /* フォームの行間（項目どうしの間隔）を広めに */
+}
+
+input,
+textarea {
+  width: 100%;
+  font: inherit;
+  line-height: 1.8; /* 入力した文字の行間を広めに（複数行のお問い合わせ内容で特に効く） */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.ticket {
+  font-size: 1.3rem;
+}
+
+/* ============================================================================
+   9. 拡大表示（タイルを押すと開く窓＝dialog）
+   上に大きな画像、下に制作期間などの詳細。
+   ========================================================================= */
+dialog {
+  border: none;
+  border-radius: 14px;
+  padding: 0;
+  width: min(900px, calc(100% - 24px));
+  max-height: 92vh;
+  overflow: auto;
+  background: #fff;
+}
+
+/* 窓の後ろの暗い部分（ここを押しても閉じます） */
+dialog::backdrop {
+  background: rgba(var(--navy-rgb), 0.62);
+}
+
+.shot {
+  background: #0d2440; /* 画像が映えるよう濃紺の下地 */
+}
+
+.shot .view {
+  position: relative; /* 矢印やバッジを画像の上に重ねるための基準 */
+}
+
+/* 画像を置く場所 */
+.stage {
+  display: flex;
+  justify-content: center;
+  /* 上ぞろえ。これが無いと flex の初期値（stretch）で縦長画像が枠の高さまで
+     押しつぶされ、はみ出さなくなる＝下にスクロールできなくなります。 */
+  align-items: flex-start;
+  max-height: 68vh;
+  overflow: auto; /* 縦長の画像はこの中でスクロールする */
+  overscroll-behavior: contain; /* 端まで行ってもページ全体が動かないように */
+}
+
+.stage img {
+  width: 100%;
+  height: auto;
+}
+
+/* 横長の作品は窓に収める（fit は script.js が付けます） */
+.stage.fit {
+  align-items: center;
+}
+
+.stage.fit img {
+  width: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+}
+
+.stage .ph {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+/* 「1 / 3」などの枚数表示と、縦長画像のお知らせ */
+.shot .badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 2;
+  background: rgba(var(--navy-rgb), 0.7);
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1.9;
+  border-radius: 99px;
+  padding: 0 12px;
+}
+
+.shot .badge.scrollhint {
+  top: auto;
+  bottom: 10px;
+}
+
+/* 拡大表示の丸いアイコンボタン（閉じる・左右の送り）に共通の見た目。
+   位置や色などボタンごとに違う部分だけ、下の個別ルールで指定します。 */
+.shot .x,
+.shot .arw {
+  position: absolute;
+  z-index: 2;
+  border: none;
+  border-radius: 50%;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 右上の閉じるボタン */
+.shot .x {
+  top: 8px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  background: rgba(var(--navy-rgb), 0.7);
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+/* 左右の送りボタン */
+.shot .arw {
+  top: 50%;
+  transform: translateY(-50%); /* 自分の高さの半分だけ上げて、上下中央に */
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--deep);
+  font-size: 1.6rem;
+}
+
+.shot .arw.prev {
+  left: 10px;
+}
+
+.shot .arw.next {
+  right: 10px;
+}
+
+.shot .arw:hover,
+.shot .x:hover {
+  filter: brightness(1.1);
+}
+
+/* 下に並ぶ小さな一覧（画像が1枚だけの作品では中身が空になるので隠します） */
+.strip {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  background: #0a1c33;
+}
+
+.strip:empty {
+  display: none;
+}
+
+.strip button {
+  flex: none;
+  padding: 0;
+  border: 2px solid transparent; /* 選択時に白くなる枠の場所を先に確保 */
+  border-radius: 4px;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.strip button.on {
+  border-color: #fff;
+}
+
+.strip img {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* 画像の下の説明部分 */
+dialog .in {
+  padding: 18px 22px 20px;
+}
+
+dialog .in .cat {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--deep);
+}
+
+dialog .in h3 {
+  margin: 2px 0 14px;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+dialog .close-row {
+  text-align: right;
+  margin: 18px 0 0;
+}
+
+@media (max-width: 520px) {
+  .shot .arw {
+    width: 32px;
+    height: 32px;
+    font-size: 1.3rem;
+  }
+  .strip img {
+    width: 56px;
+    height: 42px;
+  }
+}
+
+/* ============================================================================
+   10. スクロールで動きを出す（リビール演出）
+   class="reveal" を付けた要素は、最初は少し透明＆下にずらしておきます。
+   画面に入ったら script.js の watchReveal() が class="in" を足すので、
+   下のルールでふわっと元の位置・濃さへ戻します。
+   ========================================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* STRENGTHの3項目は、少しずつ遅れて出すと「順番に」という感じが出ます */
+.str.reveal:nth-of-type(1) {
+  transition-delay: 0s;
+}
+.str.reveal:nth-of-type(2) {
+  transition-delay: 0.15s;
+}
+.str.reveal:nth-of-type(3) {
+  transition-delay: 0.3s;
+}
+
+/* 「動きを減らす」設定をしている人には、動かさず最初から見せます */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero .in > div,
+  .hero .photo,
+  .deco-tri--outline,
+  .deco-tri--fill {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   11. スマホでの行間
+   スマホ幅では、場所ごとにバラバラだった行間（line-height）を 1.7 に統一します。
+   見出しの飾り文字や、×・‹›などアイコンだけのボタンは対象外です
+   （行間を変えると、文字の形が崩れたり、アイコンの位置がずれたりするため）。
+   ========================================================================= */
+@media (max-width: 700px) {
+  body,
+  .profile dd,
+  .intro p,
+  .card .cat,
+  .card .name,
+  .card .count,
+  .shot .badge {
+    line-height: 1.7;
+  }
+}
+
+/* ============================================================================
+   12. フッター
+   ========================================================================= */
+footer {
+  background: var(--blue);
+  color: #fff;
+  text-align: center;
+  padding: 28px 16px 20px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin-bottom: 16px;
+}
+
+.footer-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.footer-nav a:hover {
+  opacity: 1;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+#contact {
+  padding: 100px 15px 120px;
+}
